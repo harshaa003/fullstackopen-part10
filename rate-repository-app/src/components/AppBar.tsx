@@ -1,13 +1,28 @@
 
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Link } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Constants from 'expo-constants';
 
 const AppBar = () => {
   return (
     <View style={styles.container}>
-      <Pressable style={styles.tab}>
-        <Text style={styles.tabText}>Repositories</Text>
-      </Pressable>
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.tabs}
+      >
+        <Link href="/" asChild>
+          <Pressable>
+            <Text style={styles.tabText}>Repositories</Text>
+          </Pressable>
+        </Link>
+
+        <Link href="/signin" asChild>
+          <Pressable>
+            <Text style={styles.tabText}>Sign in</Text>
+          </Pressable>
+        </Link>
+      </ScrollView>
     </View>
   );
 };
@@ -17,15 +32,16 @@ const styles = StyleSheet.create({
     paddingTop: Constants.statusBarHeight,
     backgroundColor: '#24292e',
   },
-  tab: {
-    paddingHorizontal: 16,
-    paddingVertical: 14,
-    alignSelf: 'flex-start',
+  tabs: {
+    flexDirection: 'row',
+    alignItems: 'center',
   },
   tabText: {
     color: '#ffffff',
     fontSize: 16,
     fontWeight: 'bold',
+    paddingHorizontal: 16,
+    paddingVertical: 14,
   },
 });
 
