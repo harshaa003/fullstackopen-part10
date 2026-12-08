@@ -1,14 +1,15 @@
 
-import { StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { StyleSheet, View } from 'react-native';
 
+import AppBar from '@/components/AppBar';
 import RepositoryList from '@/components/RepositoryList';
 
 export default function HomeScreen() {
   return (
-    <SafeAreaView style={styles.container}>
+    <View style={styles.container}>
+      <AppBar />
       <RepositoryList />
-    </SafeAreaView>
+    </View>
   );
 }
 
