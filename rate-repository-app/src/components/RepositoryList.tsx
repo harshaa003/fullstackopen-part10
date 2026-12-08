@@ -1,10 +1,12 @@
 import {
   ActivityIndicator,
   FlatList,
+  Pressable,
   StyleSheet,
   Text,
   View,
 } from 'react-native';
+import { useRouter } from 'expo-router';
 
 import useRepositories from '@/hooks/useRepositories';
 
@@ -14,6 +16,7 @@ const ItemSeparator = () => <View style={styles.separator} />;
 
 const RepositoryList = () => {
   const { repositories, loading, error } = useRepositories();
+  const router = useRouter();
 
   if (loading && repositories.length === 0) {
     return <ActivityIndicator style={styles.loading} />;
@@ -30,7 +33,18 @@ const RepositoryList = () => {
   return (
     <FlatList
       data={repositories}
-      renderItem={({ item }) => <RepositoryItem repository={item} />}
+      renderItem={({ item }) => (
+        <Pressable
+          onPress={() =>
+            router.push({
+              pathname: '/repository/[id]',
+              params: { id: item.id },
+            })
+          }
+        >
+          <RepositoryItem repository={item} />
+        </Pressable>
+      )}
       keyExtractor={(item) => item.id}
       ItemSeparatorComponent={ItemSeparator}
       contentContainerStyle={styles.contentContainer}

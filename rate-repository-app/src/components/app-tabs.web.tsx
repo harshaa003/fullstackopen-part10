@@ -1,3 +1,4 @@
+
 import {
   Tabs,
   TabList,
@@ -21,7 +22,7 @@ export default function AppTabs() {
       <TabSlot style={{ height: '100%' }} />
       <TabList asChild>
         <CustomTabList>
-          <TabTrigger name="home" href="/" asChild>
+          <TabTrigger name="home" href="/(tabs)/index" asChild>
             <TabButton>Home</TabButton>
           </TabTrigger>
           <TabTrigger name="explore" href="/explore" asChild>
@@ -32,7 +33,6 @@ export default function AppTabs() {
     </Tabs>
   );
 }
-
 
 export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps) {
   const { ref: _ref, ...pressableProps } = props;
@@ -51,8 +51,6 @@ export function TabButton({ children, isFocused, ...props }: TabTriggerSlotProps
     </Pressable>
   );
 }
-
-
 
 export function CustomTabList(props: TabListProps) {
   const scheme = useColorScheme();

@@ -1,3 +1,4 @@
+
 import { gql } from '@apollo/client';
 import { useQuery } from '@apollo/client/react';
 
@@ -17,6 +18,7 @@ const GET_REPOSITORIES = gql`
           ratingAverage
           reviewCount
           ownerAvatarUrl
+          url
         }
       }
     }

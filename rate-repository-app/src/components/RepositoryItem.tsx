@@ -14,6 +14,7 @@ export type Repository = {
   ratingAverage: number;
   reviewCount: number;
   ownerAvatarUrl: string;
+  url?: string;
 };
 
 type Props = {
@@ -46,7 +47,7 @@ const Stat = ({ label, value }: StatProps) => (
 
 const RepositoryItem = ({ repository }: Props) => {
   return (
-    <View style={styles.container}>
+    <View style={styles.container} testID="repositoryItem">
       <View style={styles.header}>
         <Image
           style={styles.avatar}
@@ -102,11 +103,12 @@ const styles = StyleSheet.create({
   repositoryInfo: {
     flex: 1,
   },
-  fullName: {
-    fontSize: 18,
-    fontWeight: 'bold',
-    marginBottom: 6,
-  },
+ fullName: {
+  fontSize: 18,
+  fontWeight: 'bold',
+  marginBottom: 6,
+  color: '#24292e',
+},
   description: {
     fontSize: 14,
     marginBottom: 10,
@@ -131,11 +133,11 @@ const styles = StyleSheet.create({
   stat: {
     alignItems: 'center',
   },
- statValue: {
-  fontSize: 15,
-  fontWeight: 'bold',
-  color: '#24292e',
-},
+  statValue: {
+    fontSize: 15,
+    fontWeight: 'bold',
+    color: '#24292e',
+  },
   statLabel: {
     fontSize: 12,
     marginTop: 4,

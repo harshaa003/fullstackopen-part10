@@ -1,17 +1,20 @@
-
 import { ApolloProvider } from '@apollo/client/react';
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
+import {
+  DarkTheme,
+  DefaultTheme,
+  Stack,
+  ThemeProvider,
+} from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useColorScheme } from 'react-native';
 
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
 import { AuthStorageProvider } from '@/contexts/AuthStorageContext';
 import apolloClient from '@/utils/apolloClient';
 
 SplashScreen.preventAutoHideAsync();
 
-export default function TabLayout() {
+export default function RootLayout() {
   const colorScheme = useColorScheme();
 
   return (
@@ -19,7 +22,10 @@ export default function TabLayout() {
       <ApolloProvider client={apolloClient}>
         <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
           <AnimatedSplashOverlay />
-          <AppTabs />
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="repository/[id]" />
+          </Stack>
         </ThemeProvider>
       </ApolloProvider>
     </AuthStorageProvider>

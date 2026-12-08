@@ -44,7 +44,7 @@ const AppBar = () => {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.tabs}
       >
-        <Link href="/" asChild>
+        <Link href="/(tabs)/index" asChild>
           <Pressable>
             <Text style={styles.tabText}>Repositories</Text>
           </Pressable>
