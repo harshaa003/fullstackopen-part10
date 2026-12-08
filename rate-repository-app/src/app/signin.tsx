@@ -1,6 +1,7 @@
 
 import { useFormik } from 'formik';
 import * as yup from 'yup';
+import { useRouter } from 'expo-router';
 import {
   Pressable,
   StyleSheet,
@@ -11,6 +12,7 @@ import {
 
 import AppBar from '@/components/AppBar';
 import { Fonts } from '@/constants/theme';
+import useSignIn from '@/hooks/useSignIn';
 
 const validationSchema = yup.object({
   username: yup.string().required('Username is required'),
@@ -18,14 +20,28 @@ const validationSchema = yup.object({
 });
 
 export default function SignInScreen() {
+  const [signIn] = useSignIn();
+  const router = useRouter();
+
   const formik = useFormik({
     initialValues: {
       username: '',
       password: '',
     },
     validationSchema,
-    onSubmit: (values) => {
-      console.log(values);
+    onSubmit: async (values) => {
+      try {
+        const data = await signIn({
+          username: values.username.trim(),
+          password: values.password,
+        });
+
+        if (data?.accessToken) {
+          router.replace('/');
+        }
+      } catch (error) {
+        console.log('Sign in failed:', error);
+      }
     },
   });
 
