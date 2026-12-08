@@ -1,3 +1,4 @@
+
 import {
   ActivityIndicator,
   FlatList,
@@ -14,13 +15,19 @@ import RepositoryItem from '@/components/RepositoryItem';
 import ReviewItem from '@/components/ReviewItem';
 import useRepository from '@/hooks/useRepository';
 
-const RepositoryDetails = () => {
+export default function RepositoryScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
 
-  const { repository, loading, error } = useRepository(id);
+  const {
+    repository,
+    loading,
+    error,
+    loadMoreReviews,
+    loadingMore,
+  } = useRepository(id);
 
-  if (loading) {
+  if (loading && !repository) {
     return (
       <View style={styles.container}>
         <AppBar />
@@ -33,9 +40,7 @@ const RepositoryDetails = () => {
     return (
       <View style={styles.container}>
         <AppBar />
-        <Text style={styles.message}>
-          Error loading repository: {error.message}
-        </Text>
+        <Text style={styles.message}>{error.message}</Text>
       </View>
     );
   }
@@ -51,7 +56,7 @@ const RepositoryDetails = () => {
 
   const reviews = repository.reviews.edges.map((edge) => edge.node);
 
-  const RepositoryHeader = () => (
+  const header = (
     <View>
       <RepositoryItem repository={repository} />
 
@@ -62,16 +67,17 @@ const RepositoryDetails = () => {
             Linking.openURL(repository.url);
           }
         }}
-        disabled={!repository.url}
       >
         <Text style={styles.buttonText}>Open in GitHub</Text>
       </Pressable>
 
       <Pressable style={styles.backButton} onPress={() => router.back()}>
-        <Text style={styles.backButtonText}>Back to repositories</Text>
+        <Text style={styles.buttonText}>Back</Text>
       </Pressable>
 
-      <Text style={styles.reviewsHeading}>Reviews</Text>
+      <Text style={styles.heading}>
+        Reviews ({repository.reviews.totalCount})
+      </Text>
     </View>
   );
 
@@ -81,63 +87,64 @@ const RepositoryDetails = () => {
 
       <FlatList
         data={reviews}
-        renderItem={({ item }) => <ReviewItem review={item} />}
         keyExtractor={(item) => item.id}
-        ListHeaderComponent={RepositoryHeader}
+        renderItem={({ item }) => <ReviewItem review={item} />}
+        ListHeaderComponent={header}
         ListEmptyComponent={
-          <Text style={styles.message}>No reviews available.</Text>
+          <Text style={styles.message}>No reviews yet.</Text>
         }
-        contentContainerStyle={styles.listContent}
+        ListFooterComponent={
+          loadingMore ? <ActivityIndicator style={styles.loading} /> :  undefined
+        }
+        onEndReached={() => {
+          void loadMoreReviews();
+        }}
+        onEndReachedThreshold={0.5}
+        contentContainerStyle={styles.content}
       />
     </View>
   );
-};
+}
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#e1e4e8',
+    backgroundColor: '#f5f5f5',
+  },
+  content: {
+    paddingBottom: 24,
   },
   loading: {
     marginTop: 30,
   },
   message: {
     padding: 16,
-    color: '#777777',
+    color: '#24292e',
   },
-  button: {
-    backgroundColor: '#0366d6',
-    padding: 14,
-    margin: 16,
-    borderRadius: 4,
-    alignItems: 'center',
-  },
-  buttonText: {
-    color: '#ffffff',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  backButton: {
-    padding: 14,
-    marginHorizontal: 16,
-    alignItems: 'center',
-  },
-  backButtonText: {
-    color: '#0366d6',
-    fontSize: 16,
-    fontWeight: 'bold',
-  },
-  reviewsHeading: {
+  heading: {
     fontSize: 20,
     fontWeight: 'bold',
     color: '#24292e',
-    marginHorizontal: 16,
-    marginTop: 12,
-    marginBottom: 8,
+    padding: 16,
   },
-  listContent: {
-    paddingBottom: 20,
+  button: {
+    backgroundColor: '#0366d6',
+    padding: 12,
+    marginHorizontal: 12,
+    marginTop: 10,
+    borderRadius: 5,
+    alignItems: 'center',
+  },
+  backButton: {
+    backgroundColor: '#586069',
+    padding: 12,
+    marginHorizontal: 12,
+    marginTop: 8,
+    borderRadius: 5,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: '#fff',
+    fontWeight: 'bold',
   },
 });
-
-export default RepositoryDetails;

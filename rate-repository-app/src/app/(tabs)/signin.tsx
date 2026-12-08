@@ -18,7 +18,7 @@ export default function SignInScreen() {
       });
 
       if (data?.accessToken) {
-        router.replace('/(tabs)/index');
+        router.replace('/(tabs)');
       }
     } catch (error) {
       console.log('Sign in failed:', error);

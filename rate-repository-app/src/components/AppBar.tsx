@@ -3,7 +3,13 @@ import { gql } from '@apollo/client';
 import { useApolloClient, useQuery } from '@apollo/client/react';
 import { Link } from 'expo-router';
 import Constants from 'expo-constants';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import {
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
 import useAuthStorage from '@/hooks/useAuthStorage';
 
@@ -44,22 +50,44 @@ const AppBar = () => {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.tabs}
       >
-        <Link href="/(tabs)/index" asChild>
+        <Link href="/(tabs)" asChild>
           <Pressable>
             <Text style={styles.tabText}>Repositories</Text>
           </Pressable>
         </Link>
 
         {data?.me ? (
-          <Pressable onPress={signOut}>
-            <Text style={styles.tabText}>Sign out</Text>
-          </Pressable>
-        ) : (
-          <Link href="/signin" asChild>
-            <Pressable>
-              <Text style={styles.tabText}>Sign in</Text>
+          <>
+            <Link href="/create-review" asChild>
+              <Pressable>
+                <Text style={styles.tabText}>Create a review</Text>
+              </Pressable>
+            </Link>
+
+            <Link href="/my-reviews" asChild>
+              <Pressable>
+                <Text style={styles.tabText}>My reviews</Text>
+              </Pressable>
+            </Link>
+
+            <Pressable onPress={signOut}>
+              <Text style={styles.tabText}>Sign out</Text>
             </Pressable>
-          </Link>
+          </>
+        ) : (
+          <>
+            <Link href="/(tabs)/signin" asChild>
+              <Pressable>
+                <Text style={styles.tabText}>Sign in</Text>
+              </Pressable>
+            </Link>
+
+            <Link href="/signup" asChild>
+              <Pressable>
+                <Text style={styles.tabText}>Sign up</Text>
+              </Pressable>
+            </Link>
+          </>
         )}
       </ScrollView>
     </View>
@@ -76,7 +104,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   tabText: {
-    color: '#ffffff',
+    color: '#fff',
     fontSize: 16,
     fontWeight: 'bold',
     paddingHorizontal: 16,
