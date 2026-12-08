@@ -1,5 +1,8 @@
 
-import { Image, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
+
+import { Colors } from '@/constants/theme';
+import { ThemedText } from '@/components/themed-text';
 
 export type Repository = {
   id: string;
@@ -22,10 +25,22 @@ type StatProps = {
   value: number;
 };
 
+const formatCount = (value: number): string => {
+  if (value >= 1000) {
+    return `${(value / 1000).toFixed(1)}k`;
+  }
+
+  return value.toString();
+};
+
 const Stat = ({ label, value }: StatProps) => (
   <View style={styles.stat}>
-    <Text style={styles.statValue}>{value.toLocaleString('en-US')}</Text>
-    <Text style={styles.statLabel}>{label}</Text>
+    <ThemedText style={styles.statValue}>
+      {formatCount(value)}
+    </ThemedText>
+    <ThemedText style={styles.statLabel} themeColor="textSecondary">
+      {label}
+    </ThemedText>
   </View>
 );
 
@@ -39,11 +54,19 @@ const RepositoryItem = ({ repository }: Props) => {
         />
 
         <View style={styles.repositoryInfo}>
-          <Text style={styles.fullName}>{repository.fullName}</Text>
-          <Text style={styles.description}>
+          <ThemedText style={styles.fullName}>
+            {repository.fullName}
+          </ThemedText>
+
+          <ThemedText style={styles.description} themeColor="textSecondary">
             {repository.description}
-          </Text>
-          <Text style={styles.language}>{repository.language}</Text>
+          </ThemedText>
+
+          <View style={styles.languageContainer}>
+            <ThemedText style={styles.language}>
+              {repository.language}
+            </ThemedText>
+          </View>
         </View>
       </View>
 
@@ -61,14 +84,18 @@ const styles = StyleSheet.create({
   container: {
     backgroundColor: '#ffffff',
     padding: 16,
+    borderRadius: 8,
+    marginHorizontal: 12,
+    marginVertical: 6,
+    elevation: 2,
   },
   header: {
     flexDirection: 'row',
     alignItems: 'flex-start',
   },
   avatar: {
-    width: 50,
-    height: 50,
+    width: 55,
+    height: 55,
     borderRadius: 6,
     marginRight: 16,
   },
@@ -78,23 +105,23 @@ const styles = StyleSheet.create({
   fullName: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: '#24292e',
     marginBottom: 6,
   },
   description: {
     fontSize: 14,
-    color: '#586069',
     marginBottom: 10,
   },
-  language: {
+  languageContainer: {
     alignSelf: 'flex-start',
-    backgroundColor: '#0366d6',
-    color: '#ffffff',
+    backgroundColor: Colors.light.primary,
+    borderRadius: 4,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 4,
+  },
+  language: {
+    color: '#ffffff',
     fontSize: 12,
-    overflow: 'hidden',
+    fontWeight: 'bold',
   },
   statsContainer: {
     flexDirection: 'row',
@@ -104,14 +131,13 @@ const styles = StyleSheet.create({
   stat: {
     alignItems: 'center',
   },
-  statValue: {
-    fontSize: 15,
-    fontWeight: 'bold',
-    color: '#24292e',
-  },
+ statValue: {
+  fontSize: 15,
+  fontWeight: 'bold',
+  color: '#24292e',
+},
   statLabel: {
     fontSize: 12,
-    color: '#586069',
     marginTop: 4,
   },
 });
